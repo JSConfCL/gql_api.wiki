@@ -1,9 +1,7 @@
-# Como crear una query en graphQL
-
 ## Contexto
 Se necesita crear una query que hace referencia al schema Foo que posee 3 atributos, los cuales son id, isActive y role. Para poder filtrar por foos activos e inactivos.
 
-1. Revisar la tabla asociada al modelo
+## 1. Revisar la tabla asociada al modelo
 ``` ts
 // /src/datasources/db/tables.ts
 export const fooSchema = sqliteTable("foo", {
@@ -15,7 +13,7 @@ export const fooSchema = sqliteTable("foo", {
   ...createdAndUpdatedAtFields,
 });
 ```
-2. Verificar que esté instanciado los metodos de `select` e `insert`
+## 2. Verificar que esté instanciado los metodos de `select` e `insert`
 ``` ts
 // /src/datasource/db/CRUD.ts
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
@@ -24,7 +22,7 @@ import { fooSchema } from "~/datasources/db/tables";
 export const selectFooSchema = createSelectSchema(fooSchema);
 export const insertFooSchema = createInsertSchema(fooSchema);
 ``` 
-3. Verificar que este instanciada la referencia al modelo
+## 3. Verificar que este instanciada la referencia al modelo
 ``` ts
 // /src/schema/shared/refs.ts
 import { z } from "zod";
@@ -34,7 +32,7 @@ import { selectFooSchema } from "~/datasources/db/schema";
 type FooGraphqlSchema = z.infer<typeof selectFooSchema>;
 export const FooRef = builder.objectRef<FooGraphqlSchema>("Foo");
 ```
-4. Verificar el schema asociado al modelo
+## 4. Verificar el schema asociado al modelo
 ``` ts
 // /src/schema/foo.ts
 import {
@@ -58,7 +56,7 @@ builder.objectType(FooRef, {
   });
 });
 ```
-5. Definir los campos necesarios para poder hacer la query
+## 5. Definir los campos necesarios para poder hacer la query
 ``` ts
 // /src/schema/foo.ts
 const FooSearchInput = builder.inputType("FooSearchInput", {
@@ -70,7 +68,7 @@ const FooSearchInput = builder.inputType("FooSearchInput", {
   }),
 });
 ```
-6. Definir la query `foos` en el schema
+## 6. Definir la query `foos` en el schema
 ``` ts
 // /src/schema/foo.ts
 builder.queryFields((t) => ({
